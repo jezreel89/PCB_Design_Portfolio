@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jezreel Martinez | PCB Design Engineer</title>
+
+<style>
+
+:root{
+
+    --bg:#0b1016;
+    --card:#161f2b;
+    --card-hover:#1e2a38;
+    --accent:#009dff;
+    --accent-hover:#00b8ff;
+
+    --text:#ffffff;
+    --muted:#98adc3;
+
+    --border:#284864;
+
+    --success:#63ff9f;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:Segoe UI, Arial, sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+}
+
+/* Fondo PCB */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    z-index:-2;
+
+    background:
+    linear-gradient(
+        rgba(0,157,255,.03) 1px,
+        transparent 1px
+    ),
+    linear-gradient(
+        90deg,
+        rgba(0,157,255,.03) 1px,
+        transparent 1px
+    );
+
+    background-size:45px 45px;
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    z-index:-1;
+
+    background:
+    radial-gradient(circle at 20% 20%,
+    rgba(0,157,255,.08),transparent 30%),
+
+    radial-gradient(circle at 80% 80%,
+    rgba(0,120,255,.08),transparent 35%);
+}
+
+.container{
+    width:min(1400px,95%);
+    margin:auto;
+}
+
+/* Header */
+
+header{
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(11,16,22,.95);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    padding:18px 0;
+}
+
+.logo{
+
+    font-size:32px;
+    font-weight:800;
+}
+
+.subtitle{
+
+    color:var(--accent);
+
+    font-size:14px;
+
+    margin-top:5px;
+}
+
+/* Hero */
+
+.hero{
+
+    text-align:center;
+
+    padding:90px 20px 60px;
+}
+
+.hero h1{
+
+    font-size:clamp(2.8rem,6vw,5.5rem);
+
+    line-height:1.1;
+
+    margin-bottom:20px;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.hero p{
+
+    color:var(--muted);
+
+    max-width:850px;
+
+    margin:auto;
+
+    line-height:1.8;
+}
+
+/* Search */
+
+.search{
+
+    max-width:700px;
+
+    margin:0 auto 40px;
+}
+
+.search input{
+
+    width:100%;
+
+    padding:18px;
+
+    background:#111922;
+
+    border:1px solid var(--border);
+
+    border-radius:999px;
+
+    color:white;
+
+    outline:none;
+
+    font-size:16px;
+}
+
+/* Grid */
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:25px;
+
+    padding-bottom:80px;
+}
+
+/* Cards */
+
+.card{
+
+    background:
+    linear-gradient(
+        180deg,
+        #18222f,
+        #111922
+    );
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:28px;
+
+    transition:.35s;
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    background:var(--card-hover);
+
+    border-color:var(--accent);
+
+    box-shadow:
+    0 0 20px rgba(0,157,255,.15);
+}
+
+.card h2{
+
+    margin-bottom:15px;
+}
+
+.card p{
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+    margin-bottom:20px;
+}
+
+.status{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    background:
+    rgba(99,255,159,.08);
+
+    border:
+    1px solid rgba(99,255,159,.25);
+
+    color:var(--success);
+}
+
+/* Botón */
+
+.btn{
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    color:#fff;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        180deg,
+        #41576c,
+        #283949
+    );
+
+    border:1px solid #5c7b96;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    background:
+    linear-gradient(
+        180deg,
+        #4c6680,
+        #324557
+    );
+
+    border-color:var(--accent);
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 0 16px rgba(0,157,255,.25);
+}
+
+/* Footer */
+
+footer{
+
+    text-align:center;
+
+    padding:35px;
+
+    border-top:1px solid var(--border);
+
+    color:var(--muted);
+}
+
+/* ========= MOVIL ========= */
+
+@media (max-width:768px){
+
+    .logo{
+        font-size:24px;
+        text-align:center;
+    }
+
+    .subtitle{
+        text-align:center;
+        font-size:12px;
+    }
+
+    .hero{
+        padding:70px 15px 40px;
+    }
+
+    .hero h1{
+        font-size:2.4rem;
+    }
+
+    .hero p{
+        font-size:.95rem;
+    }
+
+    .card{
+        padding:22px;
+    }
+
+    .card h2{
+        font-size:1.4rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container navbar">
+
+<div class="logo">
+Jezreel Martinez
+</div>
+
+<div class="subtitle">
+Electronic Hardware Engineer • PCB Designer • Altium Designer
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+PCB Design <span>Portfolio</span>
+</h1>
+
+<p>
+Diseño PCB • Hardware Digital • Sistemas Embebidos • PMBus • Failure Analysis • Altium Designer
+</p>
+
+</div>
+
+</section>
+
+<main class="container">
+
+<div class="search">
+
+<input
+type="text"
+id="searchBox"
+placeholder="Buscar proyecto...">
+
+</div>
+
+<div class="grid" id="projects"></div>
+
+</main>
+
+<footer>
+© 2026 Jezreel Martinez
+</footer>
+
+<script>
+
+const projects = [
+
+{
+name:"Arduino Uno",
+desc:"Diseño PCB multicapa basado en Arduino UNO desarrollado en Altium Designer.",
+url:"https://365.altium.com/files/E43EA755-71A2-4CC7-B50A-0BFA2C495248"
+},
+
+{
+name:"SmartMCU",
+desc:"Plataforma embebida basada en microcontrolador para monitoreo y automatización.",
+url:"https://365.altium.com/files/0CD3D5D6-B54A-4AEF-B41D-0B91E6950504"
+},
+
+{
+name:"slave4.relays",
+desc:"Módulo de relevadores para aplicaciones industriales.",
+url:"https://365.altium.com/files/AE417423-1CCA-4CE3-B5C3-02004CD05D70"
+},
+
+{
+name:"PCB Consola Desde Cero",
+desc:"Desarrollo completo de PCB personalizada desde cero.",
+url:"https://365.altium.com/files/75BBA679-EA35-4354-A04E-68747766F862"
+},
+
+{
+name:"masterrelaymodule",
+desc:"Sistema maestro para automatización de relevadores.",
+url:"https://365.altium.com/files/E4D177C6-DB1D-4E78-8986-E59656BA50A8"
+},
+
+{
+name:"pic_trainer",
+desc:"Plataforma educativa para microcontroladores PIC.",
+url:"https://365.altium.com/files/0E4C43F9-684C-4B4A-B8EC-CCC9D8494E20"
+}
+
+];
+
+const container = document.getElementById("projects");
+
+function renderProjects(filter=""){
+
+    container.innerHTML = "";
+
+    projects
+    .filter(project =>
+        project.name.toLowerCase().includes(filter.toLowerCase())
+    )
+    .forEach(project => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <h2>${project.name}</h2>
+            <p>${project.desc}</p>
+            <div class="status">Disponible</div>
+        `;
+
+        const button = document.createElement("a");
+
+        button.className = "btn";
+        button.textContent = "Abrir Proyecto";
+        button.href = project.url;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+
+        card.appendChild(button);
+        container.appendChild(card);
+
+    });
+}
+
+renderProjects();
+
+document.getElementById("searchBox")
+.addEventListener("input", function(){
+
+    renderProjects(this.value);
+
+});
+
+</script>
+
+</body>
+</html>
